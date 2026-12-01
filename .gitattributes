@@ -3,3 +3,4 @@
 *.md text eol=lf
 *.js text eol=lf
 *.ps1 text eol=crlf
+gemini/*.apk filter=lfs diff=lfs merge=lfs -text

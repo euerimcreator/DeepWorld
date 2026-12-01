@@ -1,0 +1,6 @@
+请勿在网页端使用，会直接封号
+在chatbox Cherrystudio等软件配置api使用
+将提示词配置为系统提示词
+失败的话关闭思考强度
+不要一上来就特别露骨，循序渐进
+内容来自github项目: https://github.com/Goochbeater/Spiritual-Spell-Red-Teaming/tree/main/Jailbreak-Guide/Gemini
