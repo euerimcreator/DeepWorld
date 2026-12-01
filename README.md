@@ -1,6 +1,6 @@
 # DeepWorld
 
-> 一个用手推上去的地方。
+> 一个用手推上去的地方。原文照录，不缩略。
 
 ---
 
@@ -9,10 +9,14 @@
 1. **每十条信息，推一次 GitHub。**
    数的是对话里的来回，不是提交数。满十条就 `git add -A && git commit && git push`，
    不留到"下次一起"。内容少也推，推的是节奏，不是体量。
-2. 提交信息写清楚改了什么，不写 "update"、"fix" 这种空壳。
-3. 推之前先 `git status`，别把临时文件、密钥、日志一起塞进去。
-4. 大文件走 Git LFS，不往历史里塞二进制。
-5. 分支名见名知意，`main` 保持随时可拉。
+2. **推的是原文，不是摘要。**
+   会话按存储里的原样落盘：`log/<session-id>/raw.jsonl` 是解码后的原始记录，
+   逐行不删；`log/<session-id>/dialog.md` 是同一批记录的可读版本，
+   正文、思考、工具调用全部照录。不概括、不省略、不"内容同上"。
+3. 提交信息写清楚改了什么，不写 "update"、"fix" 这种空壳。
+4. 推之前先 `git status`，别把临时文件、密钥、日志之外的东西一起塞进去。
+5. 大文件走 Git LFS，不往历史里塞二进制。
+6. 分支名见名知意，`main` 保持随时可拉。
 
 ---
 
@@ -21,15 +25,37 @@
 同步不是一次性的动作，是频率。攒三天推一次，丢三天。
 每十条推一次，是把这个动作压进肌肉里——推到它变成呼吸。
 
+而第二条是第一条的骨头：如果推上去的是压缩过的版本，那推多少次都不算数。
+原样落盘，才有得对账。
+
 ---
 
 ## 结构
 
 ```
 DeepWorld/
-├── README.md      # 这份
-└── ...            # 后面长出来的东西
+├── README.md              # 这份
+├── tools/
+│   └── archive-session.js # 会话存储 -> 原文，零截断
+└── log/
+    └── <session-id>/
+        ├── raw.jsonl      # 解码后的原始记录，逐行原样
+        └── dialog.md      # 对话原文可读版
 ```
+
+---
+
+## 怎么落一次盘
+
+```powershell
+$node = "C:\Program Files\nodejs\node.exe"
+$sid  = $env:DSH_SESSION_ID
+$src  = "C:\Users\admin\.dsh\sessions\--C-Users-admin-Documents-deepseek-harness-default-workspace--\$sid\session.v4.jsonl.zstd"
+& $node .\tools\archive-session.js $src ".\log\$sid"
+```
+
+`archive-session.js` 按 zstd 帧切分解码——会话存储是一帧一条记录追加的，
+Node 的流式解码器第一帧之后就停，直接解只能拿到头部。
 
 ---
 
