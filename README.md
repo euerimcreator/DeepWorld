@@ -37,6 +37,10 @@ DeepWorld/
 ├── README.md              # 这份
 ├── tools/
 │   └── archive-session.js # 会话存储 -> 原文，零截断
+├── stories/
+│   ├── profile.md         # 身份档案（01 · 他者二）
+│   └── scene-01/
+│       └── scene.md       # 第一个场景《滚筒》
 └── log/
     └── <session-id>/
         ├── raw.jsonl      # 解码后的原始记录，逐行原样
@@ -65,6 +69,9 @@ Node 的流式解码器第一帧之后就停，直接解只能拿到头部。
 
 - `GIT_SSH` 指向系统原生 OpenSSH —— git 自带的 MSYS `ssh.exe` 在沙箱里开不了命名管道
 - `GIT_CONFIG_GLOBAL` 指向 OpenSSL 版 TLS 配置 —— 默认 schannel 拿不到凭据句柄
+- `filter.lfs.*` 在本仓库置空 —— git-lfs 也要借 `sh.exe` 起进程，同样死在管道上；置空后 `git add -A` 不会再被 clean filter 卡住，`.apk` 以指针文件形态留档
+
+第三点意味着：在沙箱里别用 LFS 提交新的大文件，二进制会原样进库。真要传二进制，得开提权跑一次。
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
