@@ -1,0 +1,5 @@
+# 原文存档必须逐字节可复现：不要让 git 改行尾。
+*.jsonl -text
+*.md text eol=lf
+*.js text eol=lf
+*.ps1 text eol=crlf
