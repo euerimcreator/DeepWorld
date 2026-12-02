@@ -103,3 +103,28 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 ```
 
 deploy key 只对这一个仓库可写，别的仓库走不了 SSH。
+
+### 新会话怎么接
+
+这台机器已经做成零配置：新开的对话进到 `DeepWorld` 目录，`git` 直接能用，
+`git ls-remote --heads origin` / `git push origin main` 都是现成的，先验一条：
+
+```powershell
+cd C:\Users\zhushuai\Documents\deepseek-harness\default-workspace\DeepWorld
+git ls-remote --heads origin
+```
+
+底下的三处持久化：
+
+| 位置 | 内容 | 作用 |
+|---|---|---|
+| `%APPDATA%\npm\git.cmd` | 转发到 `C:\Program Files\Git\cmd\git.exe` | 这个目录本来就在 DSH 继承的 PATH 里，不用重启就能找到 `git` |
+| 用户环境变量 `GIT_SSH` | `C:\WINDOWS\System32\OpenSSH\ssh.exe` | DSH 重启后也生效，MSYS ssh 的管道问题不再出现 |
+| `~\.ssh\config` 的 `github.com-euerimcreator-DeepWorld` 段 | deploy key | 只认这一个仓库 |
+
+全权模式（本机默认）下 git 自带的 ssh 也能跑通，上面这些是给重启和沙箱收紧时兜底的。
+落到 `workspace-write` 模式再进这个仓库，先点脚本：
+
+```powershell
+. .\use-github.ps1
+```
