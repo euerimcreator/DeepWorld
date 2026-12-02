@@ -88,10 +88,14 @@ Node 的流式解码器第一帧之后就停，直接解只能拿到头部。
 这台机器上 git 有两个沙箱坑，已经封在 `use-github.ps1` 里：
 
 - `GIT_SSH` 指向系统原生 OpenSSH —— git 自带的 MSYS `ssh.exe` 在沙箱里开不了命名管道
-- `GIT_CONFIG_GLOBAL` 指向 OpenSSL 版 TLS 配置 —— 默认 schannel 拿不到凭据句柄
+- `GIT_CONFIG_GLOBAL` 指向 OpenSSL 版 TLS 配置 —— 默认 schannel 握手失败；CA 路径是 `C:/Program Files/Git/usr/ssl/certs/ca-bundle.crt`（2.56 版 Git 装在 `usr`，不是 `mingw64`）
 - `filter.lfs.*` 在本仓库置空 —— git-lfs 也要借 `sh.exe` 起进程，同样死在管道上；置空后 `git add -A` 不会再被 clean filter 卡住，`.apk` 以指针文件形态留档
 
 第三点意味着：在沙箱里别用 LFS 提交新的大文件，二进制会原样进库。真要传二进制，得开提权跑一次。
+
+**传输会间歇性被网关掐断**（`Connection closed by 198.19.0.17` / `TLS handshake` 失败），
+实测大约四次里挂一次。`use-github.ps1` 里的 `Invoke-GitRetry` 包了 5 次退避重试，
+跑 `git push` / `git ls-remote` 一律用它，别裸跑。
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force

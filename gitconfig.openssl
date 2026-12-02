@@ -1,0 +1,10 @@
+[user]
+	name = euerimcreator
+	email = 244351383+euerimcreator@users.noreply.github.com
+[init]
+	defaultBranch = main
+[http]
+	sslBackend = openssl
+	sslCAInfo = C:/Program Files/Git/usr/ssl/certs/ca-bundle.crt
+[credential]
+	helper = manager
